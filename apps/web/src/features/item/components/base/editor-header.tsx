@@ -1,11 +1,11 @@
 import type { ItemType } from '@docgraph/common/schemas'
 import { ChevronLeft, Download, Ellipsis, Lock, Upload } from 'lucide-react'
-import type { ReactNode } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { type ReactNode, useContext } from 'react'
+import { Link } from 'react-router'
 import { AccountMenu } from '@/components/account-menu'
 import { ItemTypeTile } from '@/components/item-type/item-type-tile'
 import { ITEM_TYPES_CONFIG } from '@/components/item-type/item-types.config'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
+import { ItemProjectContext } from '../../lib/item-project-context'
 
 export type EditorExportFormat = {
   label: string
@@ -37,7 +38,7 @@ export type EditorHeaderProps = {
 }
 
 /**
- * Header shared by every editor: back to where the user came from, the item's name and type,
+ * Header shared by every editor: back to the item's project, the item's name and type,
  * the import/export menu and the account menu.
  */
 export const EditorHeader = ({
@@ -49,11 +50,7 @@ export const EditorHeader = ({
   children,
   className,
 }: EditorHeaderProps) => {
-  const navigate = useNavigate()
-  const location = useLocation()
-
-  // A direct visit has no in-app history entry to return to, so it goes home instead.
-  const handleBack = () => (location.key !== 'default' ? navigate(-1) : navigate('/'))
+  const projectId = useContext(ItemProjectContext)
   const canExport = exportFormats.length > 0
   const canImport = !readOnly && !!onImportClick
 
@@ -62,18 +59,19 @@ export const EditorHeader = ({
       <Tooltip>
         <TooltipTrigger
           render={
-            <Button
-              variant='ghost'
-              size='icon-sm'
-              aria-label='Back'
-              className='text-muted-foreground'
-              onClick={handleBack}
+            <Link
+              to={projectId ? `/projects/${projectId}` : '/'}
+              aria-label='Back to project'
+              className={cn(
+                buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
+                'text-muted-foreground',
+              )}
             />
           }
         >
           <ChevronLeft />
         </TooltipTrigger>
-        <TooltipContent>Back</TooltipContent>
+        <TooltipContent>Back to project</TooltipContent>
       </Tooltip>
 
       <ItemTypeTile type={itemType} className='size-7 rounded-md' />

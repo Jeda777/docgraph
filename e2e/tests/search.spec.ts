@@ -55,6 +55,10 @@ test('projects and items are found and opened from the search', async ({ page })
   await expect(page).toHaveURL(`/item/${first.id}`)
   await expect(canvasNode(page, 'Process: Only in the first')).toBeVisible()
   await expect(canvasNode(page, 'Decision: Only in the second')).toHaveCount(0)
+
+  // Back leads to the project, not through the items visited before
+  await page.getByRole('link', { name: 'Back to project' }).click()
+  await expect(page).toHaveURL(`/projects/${project.id}`)
 })
 
 test('the search closes with Escape and says when nothing matches', async ({ page }) => {

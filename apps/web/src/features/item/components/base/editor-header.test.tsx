@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { Link, MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { ItemProjectContext } from '../../lib/item-project-context'
 import { EditorHeader, type EditorHeaderProps } from './editor-header'
 
 afterEach(cleanup)
@@ -23,7 +24,6 @@ const renderHeader = (props: Partial<EditorHeaderProps> = {}) =>
   render(
     <MemoryRouter initialEntries={['/items/1']}>
       <Routes>
-        <Route path='/' element={<p>Home page</p>} />
         <Route path='/items/1' element={header(props)} />
       </Routes>
     </MemoryRouter>,
@@ -73,28 +73,22 @@ describe('EditorHeader', () => {
     expect(onImportClick).toHaveBeenCalledOnce()
   })
 
-  it('goes home on Back after a direct visit', () => {
-    renderHeader()
-
-    fireEvent.click(screen.getByRole('button', { name: 'Back' }))
-
-    expect(screen.getByText('Home page')).toBeInTheDocument()
-  })
-
-  it('goes back in history when the user came from another page', () => {
+  it('goes back to the project, also when the user came from another item', () => {
     render(
-      <MemoryRouter initialEntries={['/projects/1']}>
-        <Routes>
-          <Route path='/' element={<p>Home page</p>} />
-          <Route path='/projects/1' element={<Link to='/items/1'>Open item</Link>} />
-          <Route path='/items/1' element={header()} />
-        </Routes>
+      <MemoryRouter initialEntries={['/items/0']}>
+        <ItemProjectContext value='7'>
+          <Routes>
+            <Route path='/projects/7' element={<p>Project page</p>} />
+            <Route path='/items/0' element={<Link to='/items/1'>Other item</Link>} />
+            <Route path='/items/1' element={header()} />
+          </Routes>
+        </ItemProjectContext>
       </MemoryRouter>,
     )
 
-    fireEvent.click(screen.getByRole('link', { name: 'Open item' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Other item' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Back to project' }))
 
-    expect(screen.getByRole('link', { name: 'Open item' })).toBeInTheDocument()
+    expect(screen.getByText('Project page')).toBeInTheDocument()
   })
 })

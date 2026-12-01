@@ -6,6 +6,7 @@ import { PageError } from '@/components/page-error'
 import { PageSpinner } from '@/components/page-spinner'
 import { getErrorStatus, useItemGetById } from '@/lib/api'
 import { useCrdtAuthFailure } from '../hooks/use-crdt-auth-failure'
+import { ItemProjectContext } from '../lib/item-project-context'
 import '@xyflow/react/dist/style.css'
 import { lazyNamed } from '@/lib/lazy-named'
 
@@ -65,7 +66,9 @@ export const ItemView = ({ itemId }: ItemViewProps) => {
     <HocuspocusProviderWebsocketComponent url={`${location.origin}/ws`}>
       <HocuspocusRoom name={itemId} onStatus={(e) => setConnected(e.status === 'connected')}>
         <CrdtAuthFailure refetchItem={refetch} />
-        <Suspense fallback={<PageSpinner fullScreen />}>{renderItem(data, connected)}</Suspense>
+        <ItemProjectContext value={data.projectId}>
+          <Suspense fallback={<PageSpinner fullScreen />}>{renderItem(data, connected)}</Suspense>
+        </ItemProjectContext>
       </HocuspocusRoom>
     </HocuspocusProviderWebsocketComponent>
   )
