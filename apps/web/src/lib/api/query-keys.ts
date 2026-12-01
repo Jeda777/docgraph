@@ -9,3 +9,5 @@ export const ITEM_DETAIL_QUERY_KEY = (itemId: string) => [...ITEMS_QUERY_KEY, it
 export const API_KEYS_QUERY_KEY = ['api-keys']
 
 export const ACCOUNTS_QUERY_KEY = ['accounts']
+
+export const SEARCH_QUERY_KEY = (query: string) => ['search', query]

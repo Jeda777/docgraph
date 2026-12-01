@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { AuthProtectedLayout } from './components/auth-protected-layout'
 import { Toaster } from './components/ui/toast'
 import { TooltipProvider } from './components/ui/tooltip'
+import { GlobalSearch } from './features/search/components/global-search'
 import { queryClient } from './lib/api'
 import { lazyNamed } from './lib/lazy-named'
 
@@ -33,7 +34,13 @@ export const App = () => {
               <Route path='/reset' element={<ResetPage />} />
             </Route>
 
-            <Route element={<AuthProtectedLayout />}>
+            <Route
+              element={
+                <AuthProtectedLayout>
+                  <GlobalSearch />
+                </AuthProtectedLayout>
+              }
+            >
               <Route element={<DashboardLayout />}>
                 <Route path='/' element={<ProjectsPage />} />
                 <Route path='/projects/:projectId' element={<ProjectDetailsPage />} />

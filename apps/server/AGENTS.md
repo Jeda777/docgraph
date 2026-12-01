@@ -6,7 +6,7 @@ General conventions: [root `AGENTS.md`](../../AGENTS.md).
 
 - Module per entity: `src/modules/<entity>/{routes,service,repo}.ts`.
 - One owner per cross-cutting rule — never duplicate it:
-  - `modules/project/access.ts` — project visibility (`requireProjectAccess` for single rows, `visibilityWhere` for lists); no access → 404, never 403.
+  - `modules/project/access.ts` — project visibility (`requireProjectAccess` for single rows, `visibilityWhere` for lists, `visibleProjectIds` as a subquery in queries of other tables); no access → 404, never 403.
   - `modules/item/access.ts` — `requireItemAccess` for single items (404 names only the item, never its project); don't pair `getByIdWithoutDocument` with `requireProjectAccess` yourself.
   - `modules/item/document-store.ts` — the only reader/writer of `items.document` (CRDT blob); decides read-only.
   - `modules/auth/middleware.ts` — `requireAuth`, `requireAdmin`, `requireApiKey` (`x-api-key`, for `/mcp`; also sets the key's `apiKeyRestrictions` on the actor); never reimplement auth checks.

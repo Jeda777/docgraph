@@ -24,7 +24,7 @@ const project = (id: string, name: string, isArchived = false, isForAllUsers = t
 const renderSidebar = (props: Partial<Parameters<typeof AppSidebar>[0]> = {}, entry = '/') =>
   render(
     <MemoryRouter initialEntries={[entry]}>
-      <AppSidebar onOpenProfileDialog={() => {}} {...props} />
+      <AppSidebar onOpenProfileDialog={() => {}} onOpenSearch={() => {}} {...props} />
     </MemoryRouter>,
   )
 
@@ -84,6 +84,15 @@ describe('AppSidebar', () => {
     fireEvent.click(projectLinks()[0] as HTMLElement)
 
     expect(onNavigate).toHaveBeenCalledTimes(2)
+  })
+
+  it('opens the search', () => {
+    const onOpenSearch = vi.fn()
+    renderSidebar({ onOpenSearch })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Search' }))
+
+    expect(onOpenSearch).toHaveBeenCalledOnce()
   })
 
   it('offers user management once, in the account menu, only when given a handler', () => {

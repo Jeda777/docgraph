@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { Editor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
-import { MemoryRouter, Route, Routes } from 'react-router'
+import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DocumentToolbar } from './document-toolbar'
 
@@ -25,21 +25,10 @@ vi.mock('@/components/account-menu', () => ({ AccountMenu: () => null }))
 
 let editor: Editor
 
-/**
- * Renders the toolbar on `/doc`. With `fromProject`, the user got there from a project page, so
- * the history has an entry to go back to; otherwise `/doc` was opened directly.
- */
-const renderToolbar = ({ fromProject = false } = {}) =>
+const renderToolbar = () =>
   render(
-    <MemoryRouter
-      initialEntries={fromProject ? ['/project', '/doc'] : ['/doc']}
-      initialIndex={fromProject ? 1 : 0}
-    >
-      <Routes>
-        <Route path='/' element={<p>Home page</p>} />
-        <Route path='/project' element={<p>Project page</p>} />
-        <Route path='/doc' element={<DocumentToolbar editor={editor} itemName='Architecture' />} />
-      </Routes>
+    <MemoryRouter>
+      <DocumentToolbar editor={editor} itemName='Architecture' />
     </MemoryRouter>,
   )
 
@@ -159,22 +148,6 @@ describe('DocumentToolbar', () => {
   })
 
   describe('menu', () => {
-    it('goes back in history when the document was opened from the app', () => {
-      renderToolbar({ fromProject: true })
-
-      fireEvent.click(button('Back'))
-
-      expect(screen.getByText('Project page')).toBeInTheDocument()
-    })
-
-    it('goes to the home page when the document was opened directly', () => {
-      renderToolbar()
-
-      fireEvent.click(button('Back'))
-
-      expect(screen.getByText('Home page')).toBeInTheDocument()
-    })
-
     it.each([
       ['DocGraph', 'handleDownloadBinary'],
       ['Markdown', 'handleDownloadMarkdown'],

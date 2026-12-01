@@ -77,3 +77,11 @@ export const visibilityWhere = (actor: Actor): SQL | undefined => {
   const keyWhere = keyProjectIds ? inArray(projects.id, keyProjectIds) : undefined
   return userWhere && keyWhere ? and(userWhere, keyWhere) : (userWhere ?? keyWhere)
 }
+
+/** Subquery with the ids of the projects the actor may see, for queries on other tables. */
+export const visibleProjectIds = (actor: Actor, tx: DbOrTx = db) =>
+  tx
+    .select({ id: projects.id })
+    .from(projects)
+    .leftJoin(projectsToUsers, eq(projectsToUsers.projectId, projects.id))
+    .where(visibilityWhere(actor))

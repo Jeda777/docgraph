@@ -11,6 +11,7 @@ import { authRouter } from './modules/auth/routes'
 import { itemsRouter } from './modules/item/routes'
 import { mcpRouter } from './modules/mcp/routes'
 import { projectsRouter } from './modules/project/routes'
+import { searchRouter } from './modules/search/routes'
 import { usersRouter } from './modules/user/routes'
 import { STATIC_DIR } from './paths'
 
@@ -56,6 +57,7 @@ export const createApp = ({ staticDir = STATIC_DIR }: CreateAppOptions = {}) => 
   app.route('/api', authRouter)
   app.route('/api', itemsRouter)
   app.route('/api', projectsRouter)
+  app.route('/api', searchRouter)
   app.route('/api', usersRouter)
   // Must precede the SPA fallback below, which would answer unknown API routes with index.html
   app.all('/api/*', handleNotFound)
