@@ -1,17 +1,10 @@
+import { isApplePlatform, shortcutLetter } from '@/lib/keyboard.helpers'
+
 /** Shortcut hints for tooltips, in the notation of the user's platform. */
 export const getUndoShortcutLabels = (userAgent = navigator.userAgent) =>
-  /Mac|iPhone|iPad/.test(userAgent)
+  isApplePlatform(userAgent)
     ? { undo: '⌘Z', redo: '⇧⌘Z' }
     : { undo: 'Ctrl+Z', redo: 'Ctrl+Shift+Z' }
-
-/**
- * The letter of a shortcut key. Non-Latin layouts (e.g. Cyrillic) report their own letter in
- * `key`, so they fall back to the physical key in `code`.
- */
-const shortcutLetter = (event: KeyboardEvent) =>
-  /^[a-z]$/i.test(event.key)
-    ? event.key.toLowerCase()
-    : event.code.replace(/^Key/, '').toLowerCase()
 
 /**
  * Ctrl/Cmd+Z undoes; Ctrl/Cmd+Shift+Z and Ctrl+Y redo. Cmd+Y stays with the browser, where it

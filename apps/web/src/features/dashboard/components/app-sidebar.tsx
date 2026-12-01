@@ -1,15 +1,18 @@
-import { FolderKanban, Lock } from 'lucide-react'
+import { FolderKanban, Lock, Search } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
 import { AccountMenu } from '@/components/account-menu'
 import { AppLogo } from '@/components/app-logo'
+import { ProjectMark } from '@/components/project-mark'
+import { Button } from '@/components/ui/button'
 import { useProjectGetList } from '@/lib/api'
+import { getSearchShortcutLabel, isApplePlatform } from '@/lib/keyboard.helpers'
 import { cn, compareNames } from '@/lib/utils'
-import { ProjectMark } from './project-mark'
 
 export type AppSidebarProps = {
   /** Opens user management from the account menu; only given to admins. */
   onOpenUsersDialog?: () => void
   onOpenProfileDialog: () => void
+  onOpenSearch: () => void
   /** Called after a link is followed, so the mobile drawer can close. */
   onNavigate?: () => void
 }
@@ -20,6 +23,7 @@ const NAV_ITEM_CLASS_NAME =
 export const AppSidebar = ({
   onOpenUsersDialog,
   onOpenProfileDialog,
+  onOpenSearch,
   onNavigate,
 }: AppSidebarProps) => {
   const { data: projects = [] } = useProjectGetList()
@@ -39,6 +43,19 @@ export const AppSidebar = ({
         <AppLogo className='size-7' />
         DocGraph
       </Link>
+
+      <Button
+        variant='outline'
+        aria-keyshortcuts={isApplePlatform() ? 'Meta+K' : 'Control+K'}
+        onClick={onOpenSearch}
+        className='justify-start gap-2.5 border-sidebar-border bg-background/60 px-2 font-normal text-muted-foreground hover:bg-background'
+      >
+        <Search />
+        Search
+        <span aria-hidden='true' className='ml-auto text-xs'>
+          {getSearchShortcutLabel()}
+        </span>
+      </Button>
 
       <nav aria-label='Main' className='flex flex-col gap-0.5'>
         <NavLink

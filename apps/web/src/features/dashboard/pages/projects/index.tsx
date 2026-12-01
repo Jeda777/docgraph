@@ -1,8 +1,8 @@
 import { Suspense, useState } from 'react'
+import { ProjectMark } from '@/components/project-mark'
 import { SortableList } from '@/components/sortable-list'
 import { useMe, useProjectGetList } from '@/lib/api'
 import { lazyNamed } from '@/lib/lazy-named'
-import { ProjectMark } from '../../components/project-mark'
 
 const ProjectSettingsDialog = lazyNamed(
   () => import('./components/project-settings-dialog'),

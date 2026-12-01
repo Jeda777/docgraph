@@ -6,8 +6,8 @@ import { getErrorStatus, useMe } from '@/lib/api'
  * The CRDT server authenticates with the session cookie of the WebSocket handshake, so a refused
  * connection mostly means the session or the access is gone. Refetching the user
  * sends the app to /login if the session ended; refetching the item answers 404 if access is gone,
- * and `ItemPage` leaves the editor.
- * `refetchItem` is `ItemPage`'s own query `refetch`: a second observer would refetch on every open.
+ * and `ItemView` leaves the editor.
+ * `refetchItem` is `ItemView`'s own query `refetch`: a second observer would refetch on every open.
  */
 export const useCrdtAuthFailure = (refetchItem: () => Promise<{ error: unknown }>) => {
   const session = useMe()

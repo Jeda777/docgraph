@@ -5,6 +5,7 @@ import { AppLogo } from '@/components/app-logo'
 import { Button } from '@/components/ui/button'
 import { useMe } from '@/lib/api'
 import { lazyNamed } from '@/lib/lazy-named'
+import { useSearchStore } from '@/lib/stores'
 import { cn } from '@/lib/utils'
 import { AppSidebar } from './app-sidebar'
 
@@ -14,6 +15,7 @@ const ProfileDialog = lazyNamed(() => import('./profile-dialog'), 'ProfileDialog
 export const DashboardLayout = () => {
   const { isAdmin } = useMe()
   const { pathname } = useLocation()
+  const setSearchOpen = useSearchStore((state) => state.setOpen)
   const [isUsersDialogOpen, setIsUsersDialogOpen] = useState(false)
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false)
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
@@ -22,10 +24,12 @@ export const DashboardLayout = () => {
   const drawerRef = useRef<HTMLElement>(null)
   const mainRef = useRef<HTMLElement>(null)
 
-  // Pages scroll inside <main>, so a new page has to be brought back to its top by hand.
+  // Pages scroll inside <main>, so a new page has to be brought back to its top by hand. The
+  // drawer may still be open when a search result was followed with the keyboard shortcut.
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs on every route change on purpose
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 })
+    setIsDrawerOpen(false)
   }, [pathname])
 
   // The drawer only exists below md; growing the window past it closes the drawer, so the
@@ -69,6 +73,10 @@ export const DashboardLayout = () => {
     setIsDrawerOpen(false)
     setIsProfileDialogOpen(true)
   }
+  const openSearch = () => {
+    setIsDrawerOpen(false)
+    setSearchOpen(true)
+  }
 
   return (
     <>
@@ -88,6 +96,7 @@ export const DashboardLayout = () => {
           <AppSidebar
             onOpenUsersDialog={openUsersDialog}
             onOpenProfileDialog={openProfileDialog}
+            onOpenSearch={openSearch}
             onNavigate={() => setIsDrawerOpen(false)}
           />
           <Button
