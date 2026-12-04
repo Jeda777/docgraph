@@ -184,10 +184,10 @@ settings:
 catalogs:
   default:
     '@better-auth/api-key':
-      specifier: ^1.7.28
+      specifier: ^1.7.29
       version: 1.7.29
     '@better-auth/drizzle-adapter':
-      specifier: ^1.7.28
+      specifier: ^1.7.29
       version: 1.7.29
     '@hocuspocus/extension-database':
       specifier: 4.9.0
@@ -259,7 +259,7 @@ catalogs:
       specifier: ^19.3.0
       version: 19.3.0
     better-auth:
-      specifier: ^1.7.28
+      specifier: ^1.7.29
       version: 1.7.29
     react:
       specifier: ^19.3.1
