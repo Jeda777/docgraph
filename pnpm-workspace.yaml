@@ -9,7 +9,8 @@ engineStrict: true
 pmOnFail: download
 
 # supply chain
-minimumReleaseAge: 1440
+# 3 days, the same as Renovate's `minimumReleaseAge`
+minimumReleaseAge: 4320
 trustPolicy: no-downgrade
 trustPolicyExclude:
   - semver@6.3.1
