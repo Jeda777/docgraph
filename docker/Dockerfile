@@ -7,7 +7,7 @@ FROM node:26.14.0-alpine AS base
 # version pinned in the root package.json `packageManager` field.
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN apk add --no-cache python3 make g++ \
- && npm install -g corepack@0.36.0 \
+ && npm install -g corepack@0.37.0 \
  && corepack enable pnpm
 
 # ---------- build ----------
