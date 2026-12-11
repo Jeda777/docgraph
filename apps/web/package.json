@@ -15,7 +15,7 @@
     "@dbml/parse": "13.1.0",
     "@docgraph/common": "workspace:*",
     "@floating-ui/dom": "^1.8.0",
-    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist": "^5.3.1",
     "@hocuspocus/provider": "catalog:",
     "@hocuspocus/provider-react": "catalog:",
     "@hookform/resolvers": "^7.0.10",
