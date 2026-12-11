@@ -360,7 +360,7 @@ importers:
         specifier: ^4.13.24
         version: 4.13.24
       nodemailer:
-        specifier: ^10.6.3
+        specifier: ^10.6.4
         version: 10.6.4
       pg:
         specifier: ^8.23.1
