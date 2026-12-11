@@ -29,7 +29,7 @@
     "argon2": "^0.45.2",
     "better-auth": "catalog:",
     "drizzle-orm": "1.0.0-rc.6",
-    "hono": "^4.13.24",
+    "hono": "^5.0.0",
     "nodemailer": "^10.6.5",
     "pg": "^8.23.1",
     "react": "catalog:",
