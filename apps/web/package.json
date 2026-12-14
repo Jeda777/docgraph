@@ -33,7 +33,7 @@
     "@tiptap/starter-kit": "catalog:",
     "@tiptap/suggestion": "catalog:",
     "@tiptap/y-tiptap": "catalog:",
-    "@xyflow/react": "^13.0.3",
+    "@xyflow/react": "^13.1.0",
     "axios": "^1.22.0",
     "better-auth": "catalog:",
     "class-variance-authority": "^0.7.1",
