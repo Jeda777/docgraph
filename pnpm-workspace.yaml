@@ -65,5 +65,5 @@ catalog:
   "@react-email/ui": ^6.11.20
   #other
   vitest: ^5.1.2
-  testcontainers: ^12.2.2
-  "@testcontainers/postgresql": ^12.2.2
+  testcontainers: ^12.2.3
+  "@testcontainers/postgresql": ^12.2.3
