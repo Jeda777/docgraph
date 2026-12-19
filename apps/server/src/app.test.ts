@@ -70,6 +70,15 @@ describe('createApp with a built frontend', () => {
     expect(res.headers.get('cache-control')).toBe('no-cache')
   })
 
+  it('never caches an unsatisfiable range of a hashed asset as immutable', async () => {
+    const res = await app.request('/assets/index-abc123.js', {
+      headers: { range: 'bytes=9999-' },
+    })
+
+    expect(res.status).toBe(416)
+    expect(res.headers.get('cache-control')).toBe('no-cache')
+  })
+
   it('answers unknown API routes with a JSON 404, not index.html', async () => {
     const res = await app.request('/api/unknown')
 

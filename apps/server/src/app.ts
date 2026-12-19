@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { serveStatic } from '@hono/node-server/serve-static'
-import { Hono, type MiddlewareHandler } from 'hono'
+import { type Context, Hono } from 'hono'
 import { crdtWebSocket } from './crdt'
 import { csrfProtection, requireSameOrigin } from './lib/csrf'
 import { handleError, handleNotFound, requestLogger } from './lib/http-logging'
@@ -19,15 +19,17 @@ const logger = log('http')
 
 /**
  * Hashed assets under `/assets/` are cached forever (so `apps/web/public/assets/` must stay
- * empty); index.html, the SPA fallback and other `public/` files are revalidated every time.
- * Set after `next()`: @hono/node-server 2 calls `serveStatic`'s `onFound` too late for headers.
+ * empty); other `public/` files are revalidated every time. So are range requests: `onFound`
+ * also runs for a 416, which must not be cached as immutable.
  */
-const staticCacheControl: MiddlewareHandler = async (c, next) => {
-  await next()
-  if (!c.res.ok) return
-  const isHashedAsset =
-    c.req.path.startsWith('/assets/') && !c.res.headers.get('content-type')?.startsWith('text/html')
-  c.header('Cache-Control', isHashedAsset ? 'public, max-age=31536000, immutable' : 'no-cache')
+const setStaticCacheControl = (_path: string, c: Context) => {
+  const isFullHashedAsset = c.req.path.startsWith('/assets/') && !c.req.header('range')
+  c.header('Cache-Control', isFullHashedAsset ? 'public, max-age=31536000, immutable' : 'no-cache')
+}
+
+/** index.html, also as the SPA fallback for any path, so it must never be cached as an asset. */
+const setIndexCacheControl = (_path: string, c: Context) => {
+  c.header('Cache-Control', 'no-cache')
 }
 
 export type CreateAppOptions = {
@@ -68,9 +70,19 @@ export const createApp = ({ staticDir = STATIC_DIR }: CreateAppOptions = {}) => 
     return app
   }
 
-  app.use('*', staticCacheControl)
-  app.use('*', serveStatic({ root: staticDir, precompressed: true }))
-  app.get('*', serveStatic({ root: staticDir, precompressed: true, path: 'index.html' }))
+  app.use(
+    '*',
+    serveStatic({ root: staticDir, precompressed: true, onFound: setStaticCacheControl }),
+  )
+  app.get(
+    '*',
+    serveStatic({
+      root: staticDir,
+      precompressed: true,
+      path: 'index.html',
+      onFound: setIndexCacheControl,
+    }),
+  )
 
   return app
 }
