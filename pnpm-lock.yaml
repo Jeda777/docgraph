@@ -190,17 +190,17 @@ catalogs:
       specifier: ^1.7.30
       version: 1.7.30
     '@hocuspocus/extension-database':
-      specifier: 4.10.0
-      version: 4.10.0
+      specifier: 4.11.0
+      version: 4.11.0
     '@hocuspocus/provider':
-      specifier: 4.10.0
-      version: 4.10.0
+      specifier: 4.11.0
+      version: 4.11.0
     '@hocuspocus/provider-react':
-      specifier: 4.10.0
-      version: 4.10.0
+      specifier: 4.11.0
+      version: 4.11.0
     '@hocuspocus/server':
-      specifier: 4.10.0
-      version: 4.10.0
+      specifier: 4.11.0
+      version: 4.11.0
     '@modelcontextprotocol/sdk':
       specifier: ^1.32.2
       version: 1.32.2
@@ -316,10 +316,10 @@ importers:
         version: 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.2)(drizzle-orm@1.0.0-rc.6(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(pg@8.23.1)(zod@4.6.7))
       '@hocuspocus/extension-database':
         specifier: 'catalog:'
-        version: 4.10.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
+        version: 4.11.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
       '@hocuspocus/server':
         specifier: 'catalog:'
-        version: 4.10.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
+        version: 4.11.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
       '@hono/node-server':
         specifier: ^2.1.13
         version: 2.1.13(hono@4.13.27)
@@ -392,7 +392,7 @@ importers:
         version: link:../../packages/common
       '@hocuspocus/provider':
         specifier: 'catalog:'
-        version: 4.10.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
+        version: 4.11.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
       '@react-email/ui':
         specifier: 'catalog:'
         version: 6.11.20(@babel/core@8.1.8)(@opentelemetry/api@1.9.1)(@playwright/test@1.66.0)(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -455,10 +455,10 @@ importers:
         version: 5.3.1
       '@hocuspocus/provider':
         specifier: 'catalog:'
-        version: 4.10.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
+        version: 4.11.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
       '@hocuspocus/provider-react':
         specifier: 'catalog:'
-        version: 4.10.0(@hocuspocus/provider@4.10.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(react@19.3.1)(yjs@13.6.33)
+        version: 4.11.0(@hocuspocus/provider@4.11.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(react@19.3.1)(yjs@13.6.33)
       '@hookform/resolvers':
         specifier: ^7.0.21
         version: 7.0.21(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.93.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
@@ -1249,29 +1249,29 @@ packages:
     engines: {node: '>=6'}
     hasBin: true
 
-  '@hocuspocus/common@4.10.0':
-    resolution: {integrity: sha512-+26YOMJmwVi4Fp/k6KINVGewrFyMDfPWh/dT6Z6WkIPlPMLqb23R4BzubeZE1Jk8nhOx+P8zVt0p9aWIpSTX3A==}
+  '@hocuspocus/common@4.11.0':
+    resolution: {integrity: sha512-4EsNF/YR3LUgkKMM1EmLxnfg6HfOB7FFornYAQ2Yk6VYUiUSs5/+ee17eW2qfvaTN6nEbITDqJTlE8OThdjRiQ==}
 
-  '@hocuspocus/extension-database@4.10.0':
-    resolution: {integrity: sha512-x1FYS0/0XPQLArhIkLLkcMhNwJfX4fSuSAoU0Ov1pqi52T+Du9l1LPB6qTKWXVPO1wb2/mr+ZtvhxnFu1bZcEg==}
+  '@hocuspocus/extension-database@4.11.0':
+    resolution: {integrity: sha512-mSqpJu3R1h/YGmnM67zCbEyrvfX7vf1aEqzdodc6xjrutsNxEbczz78wuAZgJ/EUxvLXuK0CFnHKp2qFdr5WNw==}
     peerDependencies:
       yjs: ^13.6.8
 
-  '@hocuspocus/provider-react@4.10.0':
-    resolution: {integrity: sha512-GpRrWrSW1rdxZYobkHZ9VQ5OH7TolSWuEmWXUHttfJva2nz5v7BFWWxMK/HcOysbwREHGdqe2lqtvjmgXKqc3Q==}
+  '@hocuspocus/provider-react@4.11.0':
+    resolution: {integrity: sha512-zxsIOW+9NRz3Q6A7WU7Qbivo1V1q9Gy2uFEPs76MPkxYbQwoRQ+W4c/XnFWPPZJwS5qcgy9rGi04jG90OZIBkw==}
     peerDependencies:
-      '@hocuspocus/provider': ^4.10.0
+      '@hocuspocus/provider': ^4.11.0
       react: ^18.0.0 || ^19.0.0
       yjs: ^13.6.8
 
-  '@hocuspocus/provider@4.10.0':
-    resolution: {integrity: sha512-1n8pthy4b5owKGmpDzns9R63KTM7L26mBZdqzzzfs4wkHWp9yYJcNiLypDww94/Zwgq2lmaReIwWB6KIgYc71Q==}
+  '@hocuspocus/provider@4.11.0':
+    resolution: {integrity: sha512-X0aYuC33vU3hZAfJ8xirrzBjTmZ1bEr4U1oks9NRfQlpyJ33F6PpIaeG2lhMq5DuLVqImT0MHTx6ll/OtcDbHg==}
     peerDependencies:
       y-protocols: ^1.0.6
       yjs: ^13.6.8
 
-  '@hocuspocus/server@4.10.0':
-    resolution: {integrity: sha512-zO6kDa6B2AGlLmL4G6NBm7joix1Jxp1gKqW0b4nBNf9B4AxLXnFW3uY1gF6Y5n7XzC12AxLsZrqh5NN1Y7PqWA==}
+  '@hocuspocus/server@4.11.0':
+    resolution: {integrity: sha512-/Ld5obh4nKmK5J+0XpAWfl/ZEawI/JflTelDxz58OfSMT2cDeBK0WOtKm4KM04JvUok2joEd93b00VuyG6sbWw==}
     engines: {node: '>=22'}
     peerDependencies:
       y-protocols: ^1.0.6
@@ -5793,35 +5793,35 @@ snapshots:
       protobufjs: 7.6.6
       yargs: 17.7.3
 
-  '@hocuspocus/common@4.10.0':
+  '@hocuspocus/common@4.11.0':
     dependencies:
       lib0: 0.2.120
 
-  '@hocuspocus/extension-database@4.10.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)':
+  '@hocuspocus/extension-database@4.11.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)':
     dependencies:
-      '@hocuspocus/server': 4.10.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
+      '@hocuspocus/server': 4.11.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
       yjs: 13.6.33
     transitivePeerDependencies:
       - srvx
       - y-protocols
 
-  '@hocuspocus/provider-react@4.10.0(@hocuspocus/provider@4.10.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(react@19.3.1)(yjs@13.6.33)':
+  '@hocuspocus/provider-react@4.11.0(@hocuspocus/provider@4.11.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(react@19.3.1)(yjs@13.6.33)':
     dependencies:
-      '@hocuspocus/provider': 4.10.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
+      '@hocuspocus/provider': 4.11.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)
       react: 19.3.1
       yjs: 13.6.33
 
-  '@hocuspocus/provider@4.10.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)':
+  '@hocuspocus/provider@4.11.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)':
     dependencies:
-      '@hocuspocus/common': 4.10.0
+      '@hocuspocus/common': 4.11.0
       '@lifeomic/attempt': 3.1.0
       lib0: 0.2.120
       y-protocols: 1.0.7(yjs@13.6.33)
       yjs: 13.6.33
 
-  '@hocuspocus/server@4.10.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)':
+  '@hocuspocus/server@4.11.0(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)':
     dependencies:
-      '@hocuspocus/common': 4.10.0
+      '@hocuspocus/common': 4.11.0
       async-mutex: 0.5.0
       crossws: 0.4.17
       kleur: 4.1.5
