@@ -1,10 +1,5 @@
 export type EdgeMarkerShape =
-  | 'arrow'
-  | 'triangle'
-  | 'triangle-filled'
-  | 'diamond'
-  | 'diamond-filled'
-  | 'circle'
+  'arrow' | 'triangle' | 'triangle-filled' | 'diamond' | 'diamond-filled' | 'circle'
 
 export type EdgeMarkerDefsProps = {
   id: string

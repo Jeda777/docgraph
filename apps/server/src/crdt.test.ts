@@ -54,8 +54,7 @@ const PERSIST_TIMEOUT = { timeout: 5000, interval: 50 }
 type Headers = Record<string, string>
 
 type AuthResult =
-  | { status: 'authenticated'; scope: AuthorizedScope }
-  | { status: 'failed'; reason: string }
+  { status: 'authenticated'; scope: AuthorizedScope } | { status: 'failed'; reason: string }
 
 type Client = {
   provider: HocuspocusProvider
