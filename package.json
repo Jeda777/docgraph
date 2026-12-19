@@ -21,7 +21,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
     "lefthook": "^2.3.3",
-    "turbo": "^2.11.14",
+    "turbo": "^2.11.16",
     "typescript": "catalog:"
   }
 }
