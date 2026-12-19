@@ -26,7 +26,7 @@
     "@tiptap/pm": "catalog:",
     "@tiptap/starter-kit": "catalog:",
     "@tiptap/y-tiptap": "catalog:",
-    "argon2": "^0.45.2",
+    "argon2": "^0.45.3",
     "better-auth": "catalog:",
     "drizzle-orm": "1.0.0-rc.6",
     "hono": "^4.13.24",
