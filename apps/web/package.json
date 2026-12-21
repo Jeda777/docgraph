@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^1.10.0",
     "@better-auth/api-key": "catalog:",
     "@dbml/parse": "13.1.1",
     "@docgraph/common": "workspace:*",
