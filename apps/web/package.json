@@ -14,7 +14,7 @@
     "@better-auth/api-key": "catalog:",
     "@dbml/parse": "13.1.1",
     "@docgraph/common": "workspace:*",
-    "@floating-ui/dom": "^1.8.0",
+    "@floating-ui/dom": "^1.8.1",
     "@fontsource-variable/geist": "^5.3.1",
     "@hocuspocus/provider": "catalog:",
     "@hocuspocus/provider-react": "catalog:",
