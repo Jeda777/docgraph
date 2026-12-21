@@ -35,7 +35,7 @@ catalog:
   better-auth: ^1.7.30
   "@better-auth/api-key": ^1.7.30
   "@better-auth/drizzle-adapter": ^1.7.30
-  "@modelcontextprotocol/sdk": ^1.32.2
+  "@modelcontextprotocol/sdk": ^1.32.3
   # documents
   "@hocuspocus/extension-database": 4.11.0
   "@hocuspocus/server": 4.11.0
