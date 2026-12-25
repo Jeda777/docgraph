@@ -30,7 +30,7 @@
     "better-auth": "catalog:",
     "drizzle-orm": "1.0.0-rc.6",
     "hono": "^4.13.27",
-    "nodemailer": "^10.6.7",
+    "nodemailer": "^10.6.11",
     "pg": "^8.23.1",
     "react": "catalog:",
     "react-dom": "catalog:",
