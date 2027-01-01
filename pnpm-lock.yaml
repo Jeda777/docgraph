@@ -466,8 +466,8 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@tanstack/react-query':
-        specifier: ^5.108.10
-        version: 5.108.10(@types/react@19.3.4)(react@19.3.1)
+        specifier: ^5.109.0
+        version: 5.109.0(@types/react@19.3.4)(react@19.3.1)
       '@tiptap/extension-collaboration':
         specifier: 'catalog:'
         version: 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/y-tiptap@3.3.3(prosemirror-model@1.26.0)(prosemirror-state@1.4.4)(prosemirror-view@1.45.0)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33))(yjs@13.6.33)
@@ -2017,11 +2017,11 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tanstack/query-core@5.108.10':
-    resolution: {integrity: sha512-/zvNRtTcdAwooC1zwUYbKBGS+/hEb2cBDqYK7fNjVIa4MiNlURN6LL4Eagb3ZQexJoIGcgSq8j2rW4SyFMFGEg==}
+  '@tanstack/query-core@5.109.0':
+    resolution: {integrity: sha512-D4HU6uqb2+PQfew0sr2nPJNrN3r10DNohrrlRoqaPXu8UznIt0VlIpfVRAlihfnmt3J0clIc/inD5qja5c2Weg==}
 
-  '@tanstack/react-query@5.108.10':
-    resolution: {integrity: sha512-HkZpBMJxoi8ueAC2Zyz3QjcOIB6I0S6F2fkF07tH4M0SigD84rr+5VrIcavhfXgP9ihm67RE8WOiP53EpgzM6w==}
+  '@tanstack/react-query@5.109.0':
+    resolution: {integrity: sha512-qjyRLMe2kAm2yfoKdj+epKcQ/OcFggVDvDAr1MHxrOnoRKTx9oHqdynnVXjuIG8NsP861td1QvwD4OTesUSdwg==}
     peerDependencies:
       '@types/react': ^18 || ^19
       react: ^18 || ^19
@@ -6369,11 +6369,11 @@ snapshots:
       tailwindcss: 4.3.5
       vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
 
-  '@tanstack/query-core@5.108.10': {}
+  '@tanstack/query-core@5.109.0': {}
 
-  '@tanstack/react-query@5.108.10(@types/react@19.3.4)(react@19.3.1)':
+  '@tanstack/react-query@5.109.0(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
-      '@tanstack/query-core': 5.108.10
+      '@tanstack/query-core': 5.109.0
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.4
