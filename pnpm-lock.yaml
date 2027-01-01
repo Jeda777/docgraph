@@ -208,7 +208,7 @@ catalogs:
       specifier: ^6.11.23
       version: 6.11.23
     '@testcontainers/postgresql':
-      specifier: ^12.2.3
+      specifier: ^12.2.4
       version: 12.2.4
     '@tiptap/core':
       specifier: 3.35.3
@@ -271,7 +271,7 @@ catalogs:
       specifier: ^6.11.23
       version: 6.11.23
     testcontainers:
-      specifier: ^12.2.3
+      specifier: ^12.2.4
       version: 12.2.4
     tsx:
       specifier: ^4.23.16
